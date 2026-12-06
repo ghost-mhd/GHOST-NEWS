@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createElement } from "react";
 
 const SUPABASE_URL = "https://mescevouincapisgvxus.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aQ7uZq1ycrc4A_z26UfCmQ_5aPzicI-";
@@ -42,6 +43,42 @@ bloc.remove();
 
 });
     div.appendChild(boutton);
+    const boutonModifier = document.createElement("button");
+    boutonModifier.textContent = "Modifier"
+    div.appendChild(boutonModifier);
+  boutonModifier.addEventListener("click",function () {
+    const titreEdit = document.createElement("input");
+   titreEdit.value = titre.textContent;
+
+   const contenueEdit = document.createElement("textarea");
+   contenueEdit.value = contenue.textContent;
+    
+   titre.replaceWith(titreEdit);
+   contenueEdit.replaceWith(contenueEdit);
+  });
+  
+          const boutonEnregistrer = document.createElement("button");
+    boutonEnregistrer.textContent = "Enregistrer";
+    div.appendChild(boutonEnregistrer);
+
+    const boutonAnnuler = document.createElement("button");
+    boutonAnnuler.textContent = "Annuler";
+    div.appendChild(boutonAnnuler);
+
+    boutonModifier.hidden = true;
+
+    function fermerEdition() {
+      titreEdit.replaceWith(titre);
+      contenuEdit.replaceWith(contenue);
+      boutonAnnuler.remove();
+      boutonEnregistrer.remove();
+      boutonModifier.hidden = false;
+    }
+
+    boutonAnnuler.addEventListener("click", fermerEdition);
+
+    
+
   bloc.appendChild(div);
   main.appendChild(bloc);
 }
