@@ -1,8 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { createElement } from "react";
 
 const SUPABASE_URL = "https://mescevouincapisgvxus.supabase.co";
-const SUPABASE_KEY = "sb_publishable_aQ7uZq1ycrc4A_z26UfCmQ_5aPzicI-";
+const SUPABASE_KEY = "sb_publishable_aQ7uZq1ycrc4A_z26UfCmQ_5aPzicI";
 const client = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const main = document.getElementById("main");
@@ -20,44 +19,47 @@ function afficherArticle(article) {
   contenue.textContent = article.contenu;
   const bloc = document.createElement("article");
   const div = document.createElement("div");
-  div.className = "actions"
-  const boutton = document.createElement("button");
+  div.className = "actions";
   bloc.appendChild(titre);
   bloc.appendChild(dates);
-    bloc.appendChild(contenue);
+  bloc.appendChild(contenue);
+
+  // --- Bouton Supprimer ---
+  const boutton = document.createElement("button");
   boutton.textContent = "Supprimer";
   boutton.addEventListener("click", async function () {
-    if(!confirm("Supprimer cet article ?")) {
+    if (!confirm("Supprimer cet article ?")) {
       return;
     }
-  const { data, error } = await client
-.from("articles")
-.delete()
-.eq("id", article.id)
-.select();
-if(error || data.length === 0) {
-alert("Suppression refussee")
-return;
-}
-bloc.remove();
-
-});
-    div.appendChild(boutton);
-    const boutonModifier = document.createElement("button");
-    boutonModifier.textContent = "Modifier"
-    div.appendChild(boutonModifier);
-  boutonModifier.addEventListener("click",function () {
-    const titreEdit = document.createElement("input");
-   titreEdit.value = titre.textContent;
-
-   const contenueEdit = document.createElement("textarea");
-   contenueEdit.value = contenue.textContent;
-    
-   titre.replaceWith(titreEdit);
-   contenueEdit.replaceWith(contenueEdit);
+    const { data, error } = await client
+      .from("articles")
+      .delete()
+      .eq("id", article.id)
+      .select();
+    if (error || data.length === 0) {
+      alert("Suppression refusée");
+      return;
+    }
+    bloc.remove();
   });
-  
-          const boutonEnregistrer = document.createElement("button");
+  div.appendChild(boutton);
+
+  // --- Bouton Modifier ---
+  const boutonModifier = document.createElement("button");
+  boutonModifier.textContent = "Modifier";
+  div.appendChild(boutonModifier);
+
+  boutonModifier.addEventListener("click", function () {
+    const titreEdit = document.createElement("input");
+    titreEdit.value = titre.textContent;
+
+    const contenueEdit = document.createElement("textarea");
+    contenueEdit.value = contenue.textContent;
+
+    titre.replaceWith(titreEdit);
+    contenue.replaceWith(contenueEdit);
+
+    const boutonEnregistrer = document.createElement("button");
     boutonEnregistrer.textContent = "Enregistrer";
     div.appendChild(boutonEnregistrer);
 
@@ -69,15 +71,14 @@ bloc.remove();
 
     function fermerEdition() {
       titreEdit.replaceWith(titre);
-      contenuEdit.replaceWith(contenue);
+      contenueEdit.replaceWith(contenue);
       boutonAnnuler.remove();
       boutonEnregistrer.remove();
       boutonModifier.hidden = false;
     }
 
     boutonAnnuler.addEventListener("click", fermerEdition);
-
-    
+  });
 
   bloc.appendChild(div);
   main.appendChild(bloc);
@@ -118,7 +119,7 @@ formulaire.addEventListener("submit", async function (event) {
   afficherArticle(data);
   formulaire.reset();
 });
- 
+
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email-input");
 const mdpInput = document.getElementById("mdp-input");
@@ -142,7 +143,7 @@ loginForm.addEventListener("submit", async function (event) {
     password: mdpInput.value
   });
   if (error) {
-    alert("Connexion refusée :" + error.message);
+    alert("Connexion refusée : " + error.message);
     return;
   }
   loginForm.reset();
