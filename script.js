@@ -78,6 +78,28 @@ function afficherArticle(article) {
     }
 
     boutonAnnuler.addEventListener("click", fermerEdition);
+        boutonEnregistrer.addEventListener("click", async function () {
+      const nouveauTitre = titreEdit.value.trim();
+      const nouveauContenu = contenueEdit.value.trim();
+      if (nouveauTitre === "" || nouveauContenu === "") {
+        return;
+      }
+
+      const { data, error } = await client
+        .from("articles")
+        .update({ titre: nouveauTitre, contenu: nouveauContenu })
+        .eq("id", article.id)
+        .select();
+
+      if (error || data.length === 0) {
+        alert("Modification refusée");
+        return;
+      }
+
+      titre.textContent = nouveauTitre;
+      contenue.textContent = nouveauContenu;
+      fermerEdition();
+    });
   });
 
   bloc.appendChild(div);
