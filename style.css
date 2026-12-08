@@ -2,6 +2,7 @@
   --couleur-principale: #1e3a8a;
   --couleur-fond: #f3f4f6;
   --couleur-carte: #ffffff;
+  --couleur-accent: #f59e0b;
   --couleur-texte: #1e3a8a;
   --couleur-secondaire: #6b7280;
 }
@@ -16,11 +17,21 @@ body {
 
 .header {
   background-color: var(--couleur-principale);
+  border-bottom: 4px solid var(--couleur-accent);
   color: white;
   padding: 20px;
   text-align: center;
 }
-
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+.slogan {
+  margin: 6px 0 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
 .main {
   max-width: 700px;
   margin: 20px auto;
