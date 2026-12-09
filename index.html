@@ -8,8 +8,14 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <header class="header" id="header"><h1>GHOST-NEWS224</h1></header>
-            <p class="slogan">L'info sans bruit</p>
+<header class="header" id="header">
+  <button id="menu-btn" class="menu-btn" aria-label="Menu">≡</button>
+  <h1>GHOST-NEWS224</h1>
+  <p class="slogan">L'info, sans bruit</p>
+  <div id="menu" class="menu" hidden>
+    <p>Le menu s'ouvre ici</p>
+  </div>
+</header>
   <form id="formulaire" class="formulaire" hidden>
   <input type="text" id="titre-input" placeholder="Titre de l'article">
   <textarea id="contenu-input" placeholder="Écris le article ici"></textarea>
