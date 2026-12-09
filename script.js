@@ -174,3 +174,9 @@ loginForm.addEventListener("submit", async function (event) {
 logoutBtn.addEventListener("click", async function () {
   await client.auth.signOut();
 });
+const menuBtn = document.getElementById("menu-btn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", function () {
+  menu.hidden = !menu.hidden;
+});
