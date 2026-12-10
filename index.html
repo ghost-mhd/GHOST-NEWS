@@ -4,33 +4,37 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GHOST-NEWS224</title>
-    
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-<header class="header" id="header">
-  <button id="menu-btn" class="menu-btn" aria-label="Menu">≡</button>
-  <h1>GHOST-NEWS224</h1>
-  <p class="slogan">L'info, sans bruit</p>
-  <div id="menu" class="menu" hidden>
-    <p>Le menu s'ouvre ici</p>
-  </div>
-</header>
-<div id="menu" class="menu" hidden>
-  <button id="admin-btn">Admin</button>
-  <button id="nouvel-btn" hidden>Nouvel article</button>
-  <form id="login-form" hidden>
-    <input type="email" id="email-input" placeholder="Email" required>
-    <input type="password" id="mdp-input" placeholder="Mot de passe" required>
-    <button id="nouvel-btn" hidden>Nouvel article</button>
-    <button type="submit">Connexion</button>
-  </form>
+    <header class="header" id="header">
+      <button id="menu-btn" class="menu-btn" aria-label="Menu">≡</button>
+      <h1>GHOST-NEWS224</h1>
+      <p class="slogan">L'info, sans bruit</p>
 
-  <button id="logout-btn" hidden>Déconnexion</button>
-</div>
-   <main class="main" id="main"></main> 
-   <footer class="footer">DEV GHOST-MHD</footer>
+      <div id="menu" class="menu" hidden>
+        <button id="admin-btn">Admin</button>
+
+        <form id="login-form" hidden>
+          <input type="email" id="email-input" placeholder="Email" required>
+          <input type="password" id="mdp-input" placeholder="Mot de passe" required>
+          <button type="submit">Connexion</button>
+        </form>
+
+        <button id="nouvel-btn" hidden>Nouvel article</button>
+        <button id="logout-btn" hidden>Déconnexion</button>
+      </div>
+    </header>
+
+    <form id="formulaire" class="formulaire" hidden>
+      <input type="text" id="titre-input" placeholder="Titre de l'article" required>
+      <textarea id="contenu-input" placeholder="Écris ton article ici" required></textarea>
+      <button type="submit">Publier</button>
+    </form>
+
+    <main class="main" id="main"></main>
+    <footer class="footer">DEV GHOST-MHD</footer>
+
     <script type="module" src="script.js"></script>
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   </body>
 </html>
