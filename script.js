@@ -146,14 +146,20 @@ const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email-input");
 const mdpInput = document.getElementById("mdp-input");
 const logoutBtn = document.getElementById("logout-btn");
+const adminBtn = document.getElementById("admin-btn");
 
 function majAffichage(session) {
   const connecte = session !== null;
-  loginForm.hidden = connecte;
+  adminBtn.hidden = connecte;
+  loginForm.hidden = true;
   formulaire.hidden = !connecte;
   logoutBtn.hidden = !connecte;
   document.body.classList.toggle("admin", connecte);
 }
+
+adminBtn.addEventListener("click", function () {
+  loginForm.hidden = !loginForm.hidden;
+});
 
 client.auth.getSession().then(({ data }) => majAffichage(data.session));
 client.auth.onAuthStateChange((event, session) => majAffichage(session));
@@ -180,3 +186,4 @@ const menu = document.getElementById("menu");
 menuBtn.addEventListener("click", function () {
   menu.hidden = !menu.hidden;
 });
+
