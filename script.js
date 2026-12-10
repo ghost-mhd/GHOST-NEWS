@@ -140,6 +140,7 @@ formulaire.addEventListener("submit", async function (event) {
   }
   afficherArticle(data);
   formulaire.reset();
+  formulaire.hidden = true;
 });
 
 const loginForm = document.getElementById("login-form");
@@ -147,18 +148,27 @@ const emailInput = document.getElementById("email-input");
 const mdpInput = document.getElementById("mdp-input");
 const logoutBtn = document.getElementById("logout-btn");
 const adminBtn = document.getElementById("admin-btn");
+const nouvelBtn = document.getElementById("nouvel-btn");
 
 function majAffichage(session) {
   const connecte = session !== null;
   adminBtn.hidden = connecte;
   loginForm.hidden = true;
-  formulaire.hidden = !connecte;
+  nouvelBtn.hidden = !connecte;
   logoutBtn.hidden = !connecte;
+  if (!connecte) {
+    formulaire.hidden = true;
+  }
   document.body.classList.toggle("admin", connecte);
 }
 
 adminBtn.addEventListener("click", function () {
   loginForm.hidden = !loginForm.hidden;
+});
+
+nouvelBtn.addEventListener("click", function () {
+  formulaire.hidden = !formulaire.hidden;
+  menu.hidden = true;
 });
 
 client.auth.getSession().then(({ data }) => majAffichage(data.session));
