@@ -105,3 +105,13 @@ article h2 {
 
 .actions { display: none; }
 body.admin .actions { display: flex; gap: 10px; }
+
+@media (max-width: 600px) {
+  .header {
+    padding: 20px 64px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+}
