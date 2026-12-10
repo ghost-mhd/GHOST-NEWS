@@ -9,7 +9,7 @@ const formulaire = document.getElementById("formulaire");
 const titreInput = document.getElementById("titre-input");
 const contenuInput = document.getElementById("contenu-input");
 
-function afficherArticle(article) {
+function afficherArticle(article, enHaut = false) {
   const titre = document.createElement("h2");
   titre.textContent = article.titre;
   const dates = document.createElement("p");
@@ -103,21 +103,26 @@ function afficherArticle(article) {
   });
 
   bloc.appendChild(div);
-  main.appendChild(bloc);
-}
+  if (enHaut) {
+    main.prepend(bloc);
+  } else {
+    main.appendChild(bloc);
+  }}
 
 async function chargerArticles() {
   const { data, error } = await client
     .from("articles")
     .select("*")
-    .order("id", { ascending: true });
+    .order("id", { ascending: false });
 
   if (error) {
     main.textContent = "Impossible de charger les articles.";
     console.error(error);
     return;
   }
-  data.forEach(afficherArticle);
+  data.forEach(function (article) {
+  afficherArticle(article);
+});
 }
 
 chargerArticles();
@@ -138,7 +143,7 @@ formulaire.addEventListener("submit", async function (event) {
     alert("Publication refusée : vérifie que tu es connecté");
     return;
   }
-  afficherArticle(data);
+  afficherArticle(data, true);
   formulaire.reset();
   formulaire.hidden = true;
 });
